@@ -30,7 +30,7 @@ use Closure;
 use Error;
 
 /**
- * A driver object of another copy of PaymentPool (or of an economy plugin that implements the protocol without the
+ * A driver object of another copy of payment-pool (or of an economy plugin that implements the protocol without the
  * library), called by method name. A method that is missing or returns the wrong type makes the driver unavailable
  * instead of breaking the plugin that pays.
  *

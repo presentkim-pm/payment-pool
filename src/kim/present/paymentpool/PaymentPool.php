@@ -38,8 +38,8 @@ use pocketmine\utils\Config;
  * currency), `vaultcore.coin`. The currency part is passed to the driver as it is, so currencies an economy plugin adds
  * at runtime work without any change here.
  *
- * PaymentPool itself knows no economy plugin. Drivers come from enabled plugins whose main class has a public
- * `getPaymentDrivers()` method (bridge plugins, or economy plugins that support PaymentPool themselves), see
+ * payment-pool itself knows no economy plugin. Drivers come from enabled plugins whose main class has a public
+ * `getPaymentDrivers()` method (bridge plugins, or economy plugins that support payment-pool themselves), see
  * {@link PaymentDriver}, and from {@link PaymentPool::registerDriver()} for this copy of the library only.
  */
 final class PaymentPool{

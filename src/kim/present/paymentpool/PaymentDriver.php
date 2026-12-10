@@ -29,11 +29,11 @@ namespace kim\present\paymentpool;
 use Closure;
 
 /**
- * The bridge protocol: how PaymentPool talks to one economy plugin.
+ * The bridge protocol: how payment-pool talks to one economy plugin.
  *
- * Every plugin bundles its own shaded copy of PaymentPool, so a driver is never checked with `instanceof`: PaymentPool
+ * Every plugin bundles its own shaded copy of payment-pool, so a driver is never checked with `instanceof`: payment-pool
  * calls these methods by name, with scalars and closures only. A driver can therefore come from a bridge plugin, or
- * from the economy plugin itself, without either of them depending on the PaymentPool copy of the plugin that pays.
+ * from the economy plugin itself, without either of them depending on the payment-pool copy of the plugin that pays.
  * Expose drivers from the main class of a plugin with a public `getPaymentDrivers()` method that returns a list of
  * objects that have these methods (implementing this interface is the easy way, not a requirement).
  *
