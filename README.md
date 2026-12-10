@@ -12,7 +12,7 @@
 <!-- PROJECT LOGO -->
 <br />
 <div align="center">
-  <img src="https://raw.githubusercontent.com/presentkim-pm/PaymentPool/main/assets/icon.png" alt="Logo" width="80" height="80"/>
+  <img src="https://raw.githubusercontent.com/presentkim-pm/payment-pool/main/assets/icon.png" alt="Logo" width="80" height="80"/>
   <h3>PaymentPool</h3>
   <p align="center">
     One async payment API for every economy plugin of axolotl-pm/PocketMine-MP
@@ -70,8 +70,9 @@ composer require presentkim/payment-pool
 > Using it in a plugin: plugins built from [presentkim-pm/plugin-template][plugin-template-url] bundle Composer
 > libraries into the phar with shaded namespaces at release, so `composer require` is all a plugin needs.
 
-The server also needs the economy plugin and its driver. Add the economy plugins you support to `softdepend` in your
-`plugin.yml`, so they are enabled before your plugin when they are installed.
+The server also needs the economy plugin and its driver: the bridge plugins for VaultCore and BedrockEconomy are in
+[payment-pool_Bridges](https://github.com/presentkim-pm/payment-pool_Bridges). Drivers are looked up on every payment,
+so the load order of your plugin, the bridge and the economy plugin does not matter.
 
 -----
 
@@ -166,7 +167,7 @@ final class Main extends PluginBase{
 Distributed under the **MIT License**. See [LICENSE][license-url] for more information.
 
 Version 1 (`blugin\api\paymentpool`, PocketMine-MP 4, LGPL-3.0) is kept on the
-[`legacy/pmmp-5.44`](https://github.com/presentkim-pm/PaymentPool/tree/legacy/pmmp-5.44) branch.
+[`legacy/pmmp-5.44`](https://github.com/presentkim-pm/payment-pool/tree/legacy/pmmp-5.44) branch.
 
 -----
 
@@ -174,19 +175,19 @@ Version 1 (`blugin\api\paymentpool`, PocketMine-MP 4, LGPL-3.0) is kept on the
 
 [packagist-url]: https://packagist.org/packages/presentkim/payment-pool
 
-[ci-badge]: https://img.shields.io/github/actions/workflow/status/presentkim-pm/PaymentPool/ci.yml?branch=main&style=for-the-badge
+[ci-badge]: https://img.shields.io/github/actions/workflow/status/presentkim-pm/payment-pool/ci.yml?branch=main&style=for-the-badge
 
-[ci-url]: https://github.com/presentkim-pm/PaymentPool/actions/workflows/ci.yml
+[ci-url]: https://github.com/presentkim-pm/payment-pool/actions/workflows/ci.yml
 
-[stars-badge]: https://img.shields.io/github/stars/presentkim-pm/PaymentPool.svg?style=for-the-badge
+[stars-badge]: https://img.shields.io/github/stars/presentkim-pm/payment-pool.svg?style=for-the-badge
 
-[license-badge]: https://img.shields.io/github/license/presentkim-pm/PaymentPool.svg?style=for-the-badge
+[license-badge]: https://img.shields.io/github/license/presentkim-pm/payment-pool.svg?style=for-the-badge
 
-[stars-url]: https://github.com/presentkim-pm/PaymentPool/stargazers
+[stars-url]: https://github.com/presentkim-pm/payment-pool/stargazers
 
-[issues-url]: https://github.com/presentkim-pm/PaymentPool/issues
+[issues-url]: https://github.com/presentkim-pm/payment-pool/issues
 
-[license-url]: https://github.com/presentkim-pm/PaymentPool/blob/main/LICENSE
+[license-url]: https://github.com/presentkim-pm/payment-pool/blob/main/LICENSE
 
 [axolotl-url]: https://github.com/axolotl-pm/PocketMine-MP
 
