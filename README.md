@@ -13,14 +13,19 @@
 <br />
 <div align="center">
   <img src="https://raw.githubusercontent.com/presentkim-pm/payment-pool/main/assets/icon.png" alt="Logo" width="80" height="80"/>
-  <h3>PaymentPool</h3>
+  <h3>payment-pool</h3>
   <p align="center">
-    One async payment API for every economy plugin of axolotl-pm/PocketMine-MP
+    A library for axolotl-pm/PocketMine-MP: one async payment API for every economy plugin
 
 [Packagist][packagist-url] · [Changelog](CHANGELOG.md) · [Report a bug][issues-url] · [Request a feature][issues-url]
 
   </p>
 </div>
+
+> [!IMPORTANT]
+> payment-pool is a **library, not a plugin**. It has no phar for the `plugins` folder: a plugin adds it with Composer
+> and bundles it into its own phar. A server only installs the plugin that pays, the economy plugin and the bridge of
+> that economy plugin from [payment-pool_Bridges](https://github.com/presentkim-pm/payment-pool_Bridges).
 
 ```php
 $payment = PaymentPool::fromConfig($this->getConfig()); // payment: "vaultcore.coin"
@@ -36,22 +41,22 @@ Await::f2c(function() use ($payment, $player) : \Generator{
 
 -----
 
-## 🌟 Why PaymentPool?
+## 🌟 Why payment-pool?
 
 A shop, a land plugin or a virtual chest only needs to take and give money, but every economy plugin has its own API,
-and the newer ones (VaultCore, BedrockEconomy) answer asynchronously from a database. PaymentPool puts one
+and the newer ones (VaultCore, BedrockEconomy) answer asynchronously from a database. payment-pool puts one
 [await-generator][await-generator-url] API in front of all of them, and lets the server operator pick the currency.
 
 - **Async first** : every balance operation is a coroutine, so plugins that talk to MySQL or other servers are not
   blocked. Take and transfer are atomic: on failure nothing is changed
 - **Currencies chosen by id** : `bedrockeconomy`, `vaultcore` (its default asset) or `vaultcore.coin`. The part after the
   dot is passed to the economy plugin as it is, so currencies it adds at runtime work without any change
-- **Choice left to your plugin** : PaymentPool has no config or command of its own. It gives you `fromConfig()`,
+- **Choice left to your plugin** : payment-pool has no config or command of its own. It gives you `fromConfig()`,
   `getAvailableIds()` and `isValidId()`, and your plugin decides where the operator (or the player) chooses
-- **No license leaks** : PaymentPool contains no code of any economy plugin. Economy plugins are connected by drivers in
+- **No license leaks** : payment-pool contains no code of any economy plugin. Economy plugins are connected by drivers in
   separate bridge plugins (or in the economy plugin itself), found at runtime through a protocol of plain method names,
   so the license of an economy plugin never ends up in the phar of the plugins that pay with it
-- **Single and multi server** : PaymentPool keeps no data. Balances, and their sync between servers behind WaterdogPE,
+- **Single and multi server** : payment-pool keeps no data. Balances, and their sync between servers behind WaterdogPE,
   are the economy plugin's job (VaultCore does it with MySQL)
 
 -----
@@ -138,8 +143,8 @@ Not using await-generator? Wrap a call with `AwaitablePromise::g2p()` of
 
 ## 🔌 Connecting an economy plugin
 
-A driver connects one economy plugin. Because every plugin bundles its own shaded copy of PaymentPool, drivers are not
-shared as classes: PaymentPool looks at every enabled plugin whose main class has a public `getPaymentDrivers()`
+A driver connects one economy plugin. Because every plugin bundles its own shaded copy of payment-pool, drivers are not
+shared as classes: payment-pool looks at every enabled plugin whose main class has a public `getPaymentDrivers()`
 method, and calls the returned objects by method name, with scalars and closures only. That is the
 [`PaymentDriver`](src/kim/present/paymentpool/PaymentDriver.php) protocol (version 1).
 
@@ -154,7 +159,7 @@ final class Main extends PluginBase{
 
 - Each operation gets `$resolve` and `$reject` closures and must call exactly one of them, now or later. `$reject`
   takes a [`PaymentError`](src/kim/present/paymentpool/PaymentError.php) code and a message.
-- An economy plugin can add `getPaymentDrivers()` to its own main class and needs no dependency on PaymentPool.
+- An economy plugin can add `getPaymentDrivers()` to its own main class and needs no dependency on payment-pool.
 - For an economy plugin whose license should not reach your plugins, put the driver in a separate bridge plugin under
   that plugin's license. Only the bridge talks to the economy plugin; your plugins only talk to the bridge through the
   protocol.
@@ -166,7 +171,7 @@ final class Main extends PluginBase{
 
 Distributed under the **MIT License**. See [LICENSE][license-url] for more information.
 
-Version 1 (`blugin\api\paymentpool`, PocketMine-MP 4, LGPL-3.0) is kept on the
+Version 1, the PaymentPool plugin (`blugin\api\paymentpool`, PocketMine-MP 4, LGPL-3.0), is kept on the
 [`legacy/pmmp-5.44`](https://github.com/presentkim-pm/payment-pool/tree/legacy/pmmp-5.44) branch.
 
 -----

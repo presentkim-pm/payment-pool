@@ -2,16 +2,16 @@
 
 ## 2.0.0
 
-A rewrite for axolotl-pm/PocketMine-MP and PHP 8.4, as a Composer library instead of a plugin.
+A rewrite for axolotl-pm/PocketMine-MP and PHP 8.4, renamed payment-pool: a Composer library, no longer a plugin.
 
 ### ⚠️ Breaking changes
-- PaymentPool is a library (`presentkim/payment-pool`, namespace `kim\present\paymentpool`), bundled into each plugin
+- payment-pool is a library (`presentkim/payment-pool`, namespace `kim\present\paymentpool`), bundled into each plugin
   that uses it. The plugin, its `/payment` command, `links.json` and the provider scripts are gone: the plugin that pays
   lets its operator choose the currency with `PaymentPool::fromConfig()`, `getAvailableIds()` and `isValidId()`.
 - `IPaymentProvider` and `PaymentTrait` are replaced by `PaymentProvider`, whose balance operations are await-generator
   coroutines (`balance()`, `give()`, `take()`, `transfer()`) and throw `PaymentException`s. Amounts are integers.
 - Economy plugins are connected by drivers found at runtime through the `getPaymentDrivers()` method of a plugin
-  (protocol version 1, see `PaymentDriver`), instead of provider scripts loaded by PaymentPool.
+  (protocol version 1, see `PaymentDriver`), instead of provider scripts loaded by the PaymentPool 1 plugin.
 - The license is now MIT (it was LGPL-3.0).
 
 ### ✨ Features
