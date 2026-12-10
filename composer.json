@@ -1,0 +1,36 @@
+{
+  "name": "presentkim/payment-pool",
+  "description": "Async payment layer for axolotl-pm/PocketMine-MP: one await-generator API for every economy plugin, with currencies chosen by id",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": "^8.4",
+    "pocketmine/pocketmine-mp": "^5.0",
+    "sof3/await-generator": "^3.6.1"
+  },
+  "require-dev": {
+    "axolotl-pm/pocketmine-mp": "^5.51",
+    "phpstan/phpstan": "^2.1",
+    "phpstan/phpstan-phpunit": "^2.0",
+    "phpstan/phpstan-strict-rules": "^2.0",
+    "phpunit/phpunit": "^12.0",
+    "presentkim/pmmp-test-utils": "^1.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "kim\\present\\paymentpool\\": "src/kim/present/paymentpool/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "kim\\present\\paymentpool\\tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "phpunit",
+    "analyse": "phpstan analyse --no-progress --memory-limit=1G"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}
