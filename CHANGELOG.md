@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.1
+
+Documentation only: no change to the API or behavior.
+
+### 📝 Documentation
+- The library is called payment-pool in the README, the CHANGELOG and the docblocks, and the README states that it is
+  a library bundled into each plugin, not a plugin.
+- Links point to the renamed repositories (`presentkim-pm/payment-pool`, `presentkim-pm/payment-pool_Bridges`).
+
 ## 2.0.0
 
 A rewrite for axolotl-pm/PocketMine-MP and PHP 8.4, renamed payment-pool: a Composer library, no longer a plugin.
